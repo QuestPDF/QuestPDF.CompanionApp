@@ -99,3 +99,48 @@ jobs:
           name: questpdf-companion-build
           pattern: questpdf-companion-build-*
           delete-merged: true
+
+  # Installs the Linux packages on clean systems, the way a user would, then
+  # starts the app. Fails if a package cannot be installed or the app crashes.
+  install-test:
+    name: install test (${{ matrix.distro.name }})
+    runs-on: ubuntu-latest
+    needs: merge
+    container: ${{ matrix.distro.image }}
+    timeout-minutes: 10
+
+    strategy:
+      fail-fast: false
+      matrix:
+        distro:
+        - name: fedora
+          image: fedora:latest
+          install: dnf install -y --setopt=install_weak_deps=False $(find dist -name '*.rpm')
+          install-screen: dnf install -y --setopt=install_weak_deps=False xorg-x11-server-Xvfb
+        - name: debian
+          image: debian:stable-slim
+          install: apt-get update && apt-get install -y --no-install-recommends $(find "$PWD/dist" -name '*.deb')
+          install-screen: apt-get install -y --no-install-recommends xvfb xauth
+
+    steps:
+    - name: Download packages
+      uses: actions/download-artifact@v8
+      with:
+        name: questpdf-companion-build
+        path: dist
+
+    - name: Install package
+      run: ${{ matrix.distro.install }}
+
+    # The containers have no display, so the app runs on a virtual one (Xvfb).
+    # It should still be open after 15 seconds, when "timeout" stops it
+    # (exit code 124). Any other exit code means it closed or crashed by itself.
+    - name: Launch app
+      run: |
+        ${{ matrix.distro.install-screen }}
+        code=0
+        xvfb-run -a timeout 15 questpdf-companion || code=$?
+        if [ "$code" -ne 124 ]; then
+          echo "::error::The app did not stay open (exit code $code)"
+          exit 1
+        fi
