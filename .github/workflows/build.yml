@@ -99,3 +99,34 @@ jobs:
           name: questpdf-companion-build
           pattern: questpdf-companion-build-*
           delete-merged: true
+
+  # Installs the Linux packages on clean systems, the way a user would.
+  # Fails if a package cannot be installed.
+  install-test:
+    name: install test (${{ matrix.distro.name }})
+    runs-on: ubuntu-latest
+    needs: merge
+    container: ${{ matrix.distro.image }}
+    timeout-minutes: 10
+
+    strategy:
+      fail-fast: false
+      matrix:
+        distro:
+        - name: fedora
+          image: fedora:latest
+          install: dnf install -y --setopt=install_weak_deps=False $(find dist -name '*.rpm')
+        - name: debian
+          image: debian:stable-slim
+          install: apt-get update && apt-get install -y --no-install-recommends $(find "$PWD/dist" -name '*.deb')
+
+    steps:
+    - name: Download packages
+      uses: actions/download-artifact@v8
+      with:
+        name: questpdf-companion-build
+        path: dist
+
+    - name: Install package
+      run: ${{ matrix.distro.install }}
+
