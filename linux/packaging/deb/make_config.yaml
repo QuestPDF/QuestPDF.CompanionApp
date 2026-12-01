@@ -9,8 +9,9 @@ installed_size: 30000
 essential: false
 icon: assets/questpdf-logo.png
 
-# Flutter's GTK embedder and bundled engine use these system libraries
-# (EGL and OpenGL ES are loaded at runtime).
+# System libraries the app needs. The first four are linked into Flutter's
+# GTK embedder and engine. libegl1 and libgles2 are graphics libraries that
+# Flutter opens only when the app starts; without them it crashes on launch.
 dependencies:
   - libgtk-3-0
   - libblkid1
