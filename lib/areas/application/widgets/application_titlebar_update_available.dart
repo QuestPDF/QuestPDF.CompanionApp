@@ -28,7 +28,7 @@ class ApplicationTitlebarUpdateAvailable extends ConsumerWidget {
         "Please consider updating the application to receive the latest features and improvements.",
         "$currentVersion → $latestVersion",
       ],
-      action: const ApplicationTitlebarCardAction(label: "Download", url: QuestPdfUrls.companionDownload),
+      action: const ApplicationTitlebarCardAction(label: "Download", url: QuestPdfUrls.companion),
     );
   }
 }

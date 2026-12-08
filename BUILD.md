@@ -65,6 +65,10 @@ certutil -user -csp "Microsoft Base Smart Card Crypto Provider" -repairstore My 
 
 ### Build app
 
+```sh
+flutter build macos --config-only --release
+```
+
 1. Open XCode and open the project
 2. Select "Product" -> "Archive"
 3. Select latest archive and click "Distribute App"

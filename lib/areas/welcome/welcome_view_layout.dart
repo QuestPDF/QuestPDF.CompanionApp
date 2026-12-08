@@ -74,13 +74,13 @@ class WelcomeViewLayout extends StatelessWidget {
           WelcomeViewButton(
             label: "Quick Start",
             icon: FontAwesomeIcons.rocket,
-            onClick: () => launchUrl(Uri.parse(QuestPdfUrls.companionUsage)),
+            onClick: () => launchUrl(Uri.parse(QuestPdfUrls.companion)),
           ),
           const Divider(),
           WelcomeViewButton(
             label: "App features",
             icon: FontAwesomeIcons.book,
-            onClick: () => launchUrl(Uri.parse(QuestPdfUrls.companionFeatures)),
+            onClick: () => launchUrl(Uri.parse(QuestPdfUrls.companion)),
           ),
           const Divider(),
           WelcomeViewButton(

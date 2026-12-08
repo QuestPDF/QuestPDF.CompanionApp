@@ -24,7 +24,7 @@ class WelcomeViewUpdate extends ConsumerWidget {
           icon: FontAwesomeIcons.arrowsRotate,
           label: "Update to ${applicationVersion.latestApplicationVersion!.text}",
           tone: StatusTone.info,
-          onClick: () => launchUrl(Uri.parse(QuestPdfUrls.companionDownload)),
+          onClick: () => launchUrl(Uri.parse(QuestPdfUrls.companion)),
         ),
       ],
     );
