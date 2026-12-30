@@ -26,14 +26,19 @@ class ApplicationLayout extends ConsumerWidget {
       ApplicationMode.genericException => const GenericExceptionViewLayout(),
     };
 
+    // the welcome screen reaches behind the bar and paints the bar's surface itself
+    final isWelcomeScreen = currentMode == ApplicationMode.welcomeScreen;
+
     // the bottom border is painted over the bar, so the content keeps the full height
     final titlebar = ApplicationTitlebarWindowGestures(
       child: Container(
         height: AppSizes.barHeight,
-        color: colors.chrome,
-        foregroundDecoration: BoxDecoration(
-          border: Border(bottom: BorderSide(color: colors.border)),
-        ),
+        color: isWelcomeScreen ? null : colors.chrome,
+        foregroundDecoration: isWelcomeScreen
+            ? null
+            : BoxDecoration(
+                border: Border(bottom: BorderSide(color: colors.border)),
+              ),
         child: const ApplicationTitlebar(),
       ),
     );
@@ -46,10 +51,10 @@ class ApplicationLayout extends ConsumerWidget {
           const KeyboardShortcuts(),
           Scaffold(
             backgroundColor: colors.canvas,
-            body: Column(
+            body: Stack(
               children: [
-                titlebar,
-                Expanded(child: currentView),
+                Positioned.fill(top: isWelcomeScreen ? 0 : AppSizes.barHeight, child: currentView),
+                Positioned(top: 0, left: 0, right: 0, child: titlebar),
               ],
             ),
           ),
