@@ -86,21 +86,21 @@ class WelcomeViewLayout extends StatelessWidget {
       child: Column(
         children: [
           WelcomeViewButton(
-            label: "Quick Start",
+            label: "Getting started",
             icon: FontAwesomeIcons.rocket,
-            onClick: () => launchUrl(Uri.parse(QuestPdfUrls.companion)),
-          ),
-          const Divider(),
-          WelcomeViewButton(
-            label: "App features",
-            icon: FontAwesomeIcons.book,
-            onClick: () => launchUrl(Uri.parse(QuestPdfUrls.companion)),
+            onClick: () => launchUrl(Uri.parse(QuestPdfUrls.companionGettingStarted)),
           ),
           const Divider(),
           WelcomeViewButton(
             label: "License",
             icon: FontAwesomeIcons.license,
             onClick: () => launchUrl(Uri.parse(QuestPdfUrls.pricing)),
+          ),
+          const Divider(),
+          WelcomeViewButton(
+            label: "Shortcuts",
+            icon: FontAwesomeIcons.keyboard,
+            onClick: () => launchUrl(Uri.parse(QuestPdfUrls.companionShortcuts)),
           ),
           const Divider(),
           const WelcomeViewSettings(),

@@ -40,7 +40,6 @@ class _WelcomeViewButtonState extends State<WelcomeViewButton> {
     final tone = widget.tone;
     final toneColor = tone != null ? colors.status(tone) : null;
 
-    final iconColor = theme.brightness == Brightness.dark ? Colors.white : colors.textPrimary;
     final showTrailingIcon = isHovered || !widget.showsTrailingIconOnHoverOnly;
 
     return InkWell(
@@ -50,7 +49,7 @@ class _WelcomeViewButtonState extends State<WelcomeViewButton> {
         padding: WelcomeViewButton.contentPadding,
         child: Row(
           children: [
-            Icon(widget.icon, size: WelcomeViewButton.iconSize, color: toneColor ?? iconColor),
+            Icon(widget.icon, size: WelcomeViewButton.iconSize, color: toneColor ?? colors.textSecondary),
             const SizedBox(width: WelcomeViewButton.iconSpacing),
             Expanded(
               child: Text(

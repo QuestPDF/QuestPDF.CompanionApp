@@ -22,7 +22,7 @@ class FontAwesomeIcons {
 
   // general
   static const IconData search = IconData(0xf002, fontFamily: faLight);
-  static const IconData book = IconData(0xf02d, fontFamily: faLight);
+  static const IconData keyboard = IconData(0xf11c, fontFamily: faLight);
   static const IconData hotReload = IconData(0xf7e4, fontFamily: faLight);
   static const IconData layoutError = IconData(0xe290, fontFamily: faLight);
   static const IconData linkHorizontal = IconData(0xe1cb, fontFamily: faLight);
